@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f4">
+  <link rel="icon" href="data:,">
+  <title>Dunia Kecil Kita — Ndut &amp; Sayang</title>
+  <style>
+    :root {
+      --pink: #f7b8c9;
+      --rose: #b94f70;
+      --ink: #563744;
+      --cream: #fff9f6;
+      --soft: #fff0f4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+
+    button { font: inherit; cursor: pointer; }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, #fff 0 5%, transparent 30%),
+        linear-gradient(145deg, #fff6f5, #fce2e9);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "♡";
+      position: absolute;
+      color: #e9a0b5;
+      opacity: .45;
+      font-size: 110px;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .hero::before { top: 8%; left: 8%; }
+    .hero::after { right: 7%; bottom: 7%; animation-delay: 2s; }
+
+    @keyframes float {
+      50% { transform: translateY(-18px) rotate(12deg); }
+    }
+
+    .hero-inner {
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font: 12px Arial, sans-serif;
+      color: #a85a73;
+    }
+
+    h1 {
+      font-size: clamp(42px, 9vw, 76px);
+      line-height: 1.06;
+      margin: 14px 0;
+      color: #9e4664;
+      font-weight: normal;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      max-width: 540px;
+      margin: 18px auto 28px;
+    }
+
+    .primary {
+      border: 0;
+      border-radius: 999px;
+      background: #b95775;
+      color: white;
+      padding: 13px 25px;
+      box-shadow: 0 8px 22px #b9577533;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px #b9577544;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 24px 20px 70px;
+    }
+
+    section {
+      padding: 55px 0;
+      border-bottom: 1px solid #f0dce2;
+    }
+
+    .kicker {
+      text-align: center;
+      color: #b05b77;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: clamp(29px, 6vw, 42px);
+      font-weight: normal;
+      color: #9e4664;
+      margin: 8px 0 24px;
+    }
+
+    p { font-size: 18px; }
+
+    .card {
+      background: white;
+      border: 1px solid #f3dce4;
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 12px 35px #8c52600d;
+    }
+
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 13px;
+    }
+
+    .reason {
+      background: #fff;
+      border: 1px solid #f3dce4;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .reason span {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .moment {
+      padding: 17px 20px;
+      border-left: 3px solid #e5a2b6;
+      background: #fff;
+      border-radius: 0 14px 14px 0;
+    }
+
+    .moment strong { color: #a34e6b; }
+
+    .promise {
+      font-size: 20px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .final {
+      background: linear-gradient(145deg, #fff0f4, #fffaf7);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .signature {
+      font-size: 25px;
+      color: #a34e6b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      color: #9c7c87;
+      font: 12px Arial, sans-serif;
+    }
+
+    #surprise {
+      display: none;
+      margin-top: 20px;
+      animation: appear .7s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 10;
+      animation: rise 4s linear forwards;
+    }
+
+    @keyframes rise {
+      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 20px; }
+      p { font-size: 17px; }
+      .hero::before, .hero::after { font-size: 72px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero::before, .hero::after { animation: none; }
+      .heart { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">sebuah tempat kecil untuk kita</div>
+      <h1>Dunia Kecil Kita</h1>
+      <p class="subtitle">Untuk sayang, dari ndut. Karena ada hal-hal yang ingin ndut sampaikan, bukan hanya lewat chat, tapi lewat sesuatu yang bisa sayang buka kapan saja.</p>
+      <button class="primary" onclick="document.querySelector('#cerita').scrollIntoView()">Buka cerita kita ♡</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="cerita">
+      <div class="kicker">01 · perjalanan kita</div>
+      <h2>Berawal dari hal sederhana</h2>
+      <div class="card">
+        <p>Siapa sangka, dari sebuah perkenalan sederhana, obrolan kecil, dan suara yang awalnya hanya bisa didengar dari kejauhan, kita bisa sampai sejauh ini.</p>
+        <p>Perjalanan kita nggak selalu mudah. Ada jarak, rindu, kesalahpahaman, air mata, dan banyak hal yang terkadang membuat semuanya terasa berat.</p>
+        <p>Tapi di antara semua itu, ndut bersyukur karena masih bisa mengenal, menyayangi, dan membuat banyak kenangan bersama sayang. Setiap pertemuan selalu punya cerita, dan setiap perpisahan selalu menyisakan rindu yang ingin segera dituntaskan.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">02 · hal-hal kecil</div>
+      <h2>Yang ndut syukuri dari sayang</h2>
+      <div class="reasons">
+        <div class="reason"><span>♡</span>Kesabaran sayang menghadapi kekurangan ndut.</div>
+        <div class="reason"><span>🌷</span>Perhatian kecil yang membuat ndut merasa diingat.</div>
+        <div class="reason"><span>☁️</span>Semangat yang sayang berikan saat hari terasa berat.</div>
+        <div class="reason"><span>♫</span>Suara sayang yang selalu ndut rindukan.</div>
+        <div class="reason"><span>📍</span>Kenangan sederhana yang akhirnya jadi cerita berharga.</div>
+        <div class="reason"><span>💗</span>Kesempatan untuk tumbuh dan belajar bersama sayang.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">03 · yang ingin ndut sampaikan</div>
+      <h2>Maaf dan terima kasih</h2>
+      <div class="card">
+        <p>Ndut tahu, ndut bukan seseorang yang sempurna. Masih banyak kekurangan, kesalahan, dan sikap yang perlu ndut perbaiki.</p>
+        <p>Maaf kalau terkadang ndut terlalu sibuk dengan masalah sendiri sampai lupa bahwa sayang juga butuh diperhatikan, didengarkan, dan dimengerti.</p>
+        <p>Terima kasih karena tetap memberikan perhatian, kasih sayang, dan kesabaran. Ndut nggak mau semua itu dianggap biasa. Sayang juga punya rasa lelah dan perasaan yang perlu dijaga. Ndut ingin belajar menjadi tempat ternyaman untuk sayang bercerita, berkeluh kesah, dan merasa dimengerti.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">04 · harapan</div>
+      <h2>Untuk hari-hari yang akan datang</h2>
+      <div class="timeline">
+        <div class="moment"><strong>Semoga kita terus belajar.</strong><br>Bukan mencari siapa yang paling benar, tetapi saling memahami dan memperbaiki diri.</div>
+        <div class="moment"><strong>Semoga jarak makin singkat.</strong><br>Lebih banyak waktu bersama, tempat baru untuk dikunjungi, dan kenangan yang bisa kita buat berdua.</div>
+        <div class="moment"><strong>Semoga kita saling menjaga.</strong><br>Bukan hanya bertahan, tetapi membuat satu sama lain merasa dicintai dan dihargai.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">05 · satu pesan lagi</div>
+      <h2>Kalau sayang sedang lelah...</h2>
+      <div class="final">
+        <p class="promise">Ingat, sayang juga berhak dimengerti, disayangi, didengarkan, dan diperjuangkan.</p>
+        <p>Ndut nggak bisa menjanjikan hubungan yang selalu sempurna atau hari-hari tanpa masalah. Tapi ndut ingin terus belajar, bertumbuh, dan menunjukkan rasa sayang lewat tindakan, bukan hanya kata-kata.</p>
+        <button class="primary" id="surpriseBtn">Ada satu kejutan kecil ♡</button>
+        <div id="surprise" aria-live="polite">
+          <p>Di antara banyak tempat yang ingin ndut kunjungi, semoga pada akhirnya ndut selalu punya kesempatan untuk pulang dan duduk di samping sayang.</p>
+          <p class="signature">Ndut sayang sayang. ❤️</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Dibuat dengan penuh rasa sayang · dari ndut untuk sayang</footer>
+
+  <script>
+    document.getElementById("surpriseBtn").addEventListener("click", () => {
+      const surprise = document.getElementById("surprise");
+      surprise.style.display = "block";
+
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = ["♡", "♥", "💗"][i % 3];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 22) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5200);
+      }
+
+      document.getElementById("surpriseBtn").textContent = "Peluk jauh untuk sayang ♡";
+    });
+  </script>
+</body>
+</html>
